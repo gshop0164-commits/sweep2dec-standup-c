@@ -38,6 +38,11 @@ if (length < 1 || length > 180) {
 if (ALARM_ALIBI.trim() === '' || ALARM_ALIBI.includes('\n')) {
   die('alibi must be a single non-blank line');
 }
+// The gate counts every character, so a padded line would hand the judge
+// whitespace as part of the entry: refuse leading or trailing padding.
+if (ALARM_ALIBI !== ALARM_ALIBI.trim()) {
+  die('alibi must not start or end with whitespace');
+}
 
 const outputFolder = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const outputFile = join(outputFolder, 'entry.txt');
